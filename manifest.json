@@ -1,0 +1,45 @@
+{
+  "id": "tas",
+  "name": "TAS",
+  "version": "1.0.0",
+  "description": "Tool-assisted speedruns: record frame-by-frame movies and play them back. A run with the TAS on at any point never reaches a leaderboard.",
+  "help": {
+    "about": ["Tool-assisted speedruns. Record a run one frame at a time into a movie, then play it back.", "Press T, or pick TAS in the pause menu, to choose a movie or make a new one. The level restarts at frame 0 with frame-step on. Press R to record from where you are, and R again to stop and save.", "A run with the TAS on at any point never reaches a leaderboard.", "With Uncapped FPS, the TAS still runs at 60 FPS."],
+    "keys": [
+      {
+        "title": "Keys",
+        "rows": [
+          ["T", "Open the TAS menu. With the TAS on, turn it off."],
+          ["R", "Start or stop recording"],
+          ["O", "Play or pause playback"],
+          ["Shift + O", "Restart playback from frame 0"],
+          ["= and -", "Speed playback up or slow it down"],
+          ["K", "Turn frame-step on or off"],
+          [". (period)", "Advance one frame with the inputs you are holding. Hold to keep advancing."],
+          [", (comma)", "Step back one frame"],
+          ["1 to 9", "Load a save state"],
+          ["Shift + 1 to 9", "Save a state to that slot"],
+          ["H", "Toggles the modded HUD. Recording keeps it on."]
+        ]
+      }
+    ]
+  },
+  "order": 4,
+  "authors": ["Frogorian"],
+  "requires": {
+    "core": ">=1.0.0"
+  },
+  "conflicts": [],
+  "game_builds": ["25522898"],
+  "autoloads": [
+    {
+      "name": "TASManager",
+      "path": "res://addons/tas/src/tas_manager.gd"
+    }
+  ],
+  "flags": {
+    "tas_keys": true,
+    "hud_toggle": true
+  },
+  "marks_runs_assisted": true
+}
