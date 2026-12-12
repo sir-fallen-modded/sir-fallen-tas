@@ -2,6 +2,9 @@ extends Node
 const TASInputController = preload("res://addons/tas/src/tas_input_controller.gd")
 const TASInputRecord = preload("res://addons/tas/src/tas_input_record.gd")
 const TASSnapshot = preload("res://addons/tas/src/tas_snapshot.gd")
+# Public version: what the TAS tells Sir Fallen Core (input provider, mode,
+# pause button), through the SF API. See sfmods/tas/sf_api.gd.
+const TASSfApi = preload("res://sfmods/tas/sf_api.gd")
 
 # CUSTOM BUILD (level editor fork): movies live in the user folder
 # (%APPDATA%/SirFallenLevelEditor/tas), not in the project, because the project
@@ -98,6 +101,7 @@ var _picker_prev_paused := false
 # CUSTOM BUILD: index awaiting delete confirmation, -1 when nothing is pending.
 var _delete_confirm_index := -1
 var _picker_notice := ""
+var _sf_api = null    # sfmods/tas/sf_api.gd: kept alive, Core calls into it
 
 func _ready():
 	process_priority = -100
@@ -110,6 +114,8 @@ func _ready():
 	save_slots.resize(SAVE_SLOT_COUNT)
 	set_physics_process(true)
 	_create_overlay()
+	_sf_api = TASSfApi.new(self)
+	_sf_api.register()
 
 # If the game quits, write to the movie file
 func _notification(what: int) -> void:
@@ -1143,6 +1149,10 @@ func _text_field_focused() -> bool:
 	return focused is LineEdit or focused is TextEdit
 
 func _update_hotkeys() -> void:
+	# Public version: a full-screen mod screen (the level editor) is open
+	# (SFCore.begin_exclusive): no TAS keys there. Core stopped the TAS first.
+	if not enabled and not _picker_active and not _naming_active and SFCore.exclusive_owner() != "":
+		return
 	var shift_down = Input.is_physical_key_pressed(KEY_SHIFT)
 
 	if _naming_active:
