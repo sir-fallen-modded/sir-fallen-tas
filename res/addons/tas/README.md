@@ -4,25 +4,32 @@ A Tool Assisted Speedrun (TAS) playback/recording addon for [Sir Fallen](https:/
 
 ![Sir Fallen](SirFallen.png)
 
-## Integration
+## How it runs
 
-1. Create a folder in `res://addons` called `tas`. Copy the `src/` folder here.
+This is the TAS mod for the Sir Fallen Mod Manager (see the README at the root
+of this repo). Nothing is copied into a game project by hand and no game files
+are replaced:
+
+- `src/tas_manager.gd` is the mod's autoload, `TASManager` (in the repo's
+  `manifest.json`).
+- It tells Sir Fallen Core what it does through the SF API
+  (`res://sfmods/tas/sf_api.gd`): while the TAS is on it answers the player's
+  input reads (an input provider), runs count as assisted, and it adds the
+  **TAS** button to the pause menu. The game-script changes the TAS needs
+  (contact-state override, sprite tweens, the moving platforms' reset key) are
+  in Core.
 
 ```
 res://addons/tas/
-  src/                 
-    tas_input_controller.gd       
-    tas_input_record.gd            
+  src/
+    tas_input_controller.gd
+    tas_input_record.gd
     tas_manager.gd
     tas_snapshot.gd
   README.md
-  .gitignore
+res://sfmods/tas/
+  sf_api.gd
 ```
-
-2. Add the TASManager as an autoload singleton. In Project -> Project Settings -> Globals -> Autoload set the path to: `res://addons/tas/src/tas_manager.gd` and the name to: `TASManager`.
-
-
-3. Four of the original Sir Fallen source files were modified. Download the modified versions [here](https://drive.google.com/file/d/1FU3-pXjoDws_D8qfmLkovz8TExvqXzAj/view?usp=sharing) and replace them inside the project. 
 
 
 ## Controls (default keyboard keys)
@@ -39,7 +46,7 @@ res://addons/tas/
 | **,** (comma) | Step back one frame |
 | **1–9** | Load save state slot |
 | **Shift+1–9** | Save state slot |
-| **H** | Hide / show the whole modded HUD (TAS panel, speed + fall readouts, FPS, dev and practice labels). Works with TAS off and during playback. Ignored while recording, which forces the HUD on. |
+| **H** | Hide / show the whole modded HUD (TAS panel, Practice's readouts and labels, the FPS counter). Handled by Core; recording forces the HUD on. |
 
 
 ## Usage
@@ -61,7 +68,7 @@ To continue from where you left off: press **O** to play through the existing ru
 
 ## File structure
 
-Movies live in `user://tas/` (`%APPDATA%/SirFallenLevelEditor/tas/`), outside the project folder. In this fork they moved out of `res://tas/`; old movies are copied over once:
+Movies live in `user://tas/`, the modded save folder (`%APPDATA%\SirFallenModded\tas\`; `SirFallenModdedNext` in the test edition). Movies from an older copy can be copied in by hand:
 
 ```
 user://tas/
@@ -117,7 +124,7 @@ TAS files can be edited manually but they are automatically created and edited w
 
 ## Implementation notes
 
-- In addition to the TAS overlay, the TAS manager also displays a constant overlay for the current max horizontal velocity. This is because bhops and ground coyote jumps increase the max horizontal velocity by different amounts depending on which frame you jump. This overlay allows the user to get visual feedback for frame-perfect inputs.
+- The max horizontal velocity readout (handy for frame-perfect bhops and ground coyote jumps, which raise it by different amounts depending on the frame) is part of the Practice mod now.
 
 - The `,` key can only step back up to 600 frames. Snapshots older than that are dropped to save on memory.
 
@@ -132,4 +139,4 @@ TAS files can be edited manually but they are automatically created and edited w
 
 ## License
 
-MIT License. See LICENSE for details.
+MIT License. See LICENSE at the root of this repo.

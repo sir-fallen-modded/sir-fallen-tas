@@ -32,8 +32,9 @@ Movies are saved in the modded save folder, under `user://tas/`.
 | Shift + 1 to 9 | Save a state to that slot |
 | H | Toggles the modded HUD. Recording keeps it on. |
 
-The TAS frees the keys of two game actions (ghost online and countdown) for its
-own keys while it is on.
+The TAS takes the O key from the game's "ghost online" action (keyboard and
+controller) for its own use while the mod is on (`reserved_actions` in the
+manifest).
 
 ## Leaderboards
 
@@ -59,14 +60,16 @@ folder**. It is zipped again on every launch. Modded play has its own save
 (see "Testing in the game safely" in
 [sf-sdk/CONTRIBUTING.md](../../sf-sdk/CONTRIBUTING.md)).
 
-The files under `res/addons/tas/` come from Frogorian's level editor fork
-(`sfmod sync tas`, `sync.json`). Change them there, or tell Frogorian, or `sync` will
-overwrite your change.
+This repo is the source of the mod: change the files here. (In the friends
+test they were copied from Frogorian's level editor fork with `sfmod sync`; that
+`sync.json` is gone, it is in the git history.) How the TAS talks to Core is in
+`res/sfmods/tas/sf_api.gd`.
 
 ## Status
 
-Moving to the SF API (sf_api 2) for the public version. Until then it runs on
-Core's bridge for old mods. Version stays `1.0.0` until the public release.
+On the SF API (manifest 2, sf_api 2): input provider, mode and pause button.
+Not yet tested in the game: see [TEST_PLAN_tas.md](TEST_PLAN_tas.md). Version
+stays `1.0.0` until the public release.
 
 ## Contributing and rules
 
