@@ -8,6 +8,7 @@ extends RefCounted
 ##                              keyboard; recording keeps the modded HUD on; the
 ##                              movie picker blocks H; stop_modes() turns it off
 ##   pause button (SPEC 3.6)    "TAS" in the pause menu opens the movie picker
+##                              (not shown on public levels, where TAS is off)
 ##
 ## Core's action names map to the TAS's own action ids (tas_input_record.gd).
 
@@ -33,7 +34,7 @@ func _init(manager) -> void:
 func register() -> void:
 	SFCore.register_input_provider("tas", self)
 	SFCore.register_mode("tas", self)
-	SFCore.add_pause_button("tas", "TAS", open_menu, 0)
+	SFCore.add_pause_button("tas", "TAS", open_menu, 0, menu_shown)
 
 
 # --- input provider ------------------------------------------------------------
@@ -92,6 +93,12 @@ func hud_key_blocked() -> bool:
 
 
 # --- the pause menu's TAS button ---------------------------------------------------
+
+## Public levels (from the level editor's Online tab) have shared boards, so
+## the TAS is off there (tas_manager._public_level) and the button is hidden.
+func menu_shown() -> bool:
+	return not bool(tas._public_level())
+
 
 ## Closes the pause menu first, since open_tas_menu() drives its own pause state.
 func open_menu(menu) -> void:

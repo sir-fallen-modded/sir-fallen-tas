@@ -1383,8 +1383,10 @@ func _create_overlay() -> void:
 
 	add_child(canvas)
 
+# Hidden with H (SFCore.hud_hidden) and while the pause menu is open, so the
+# label doesn't sit on its buttons (SFCore.pause_menu_open).
 func _apply_overlay_visibility() -> void:
-	var show_hud := not SFCore.hud_hidden
+	var show_hud := not SFCore.hud_hidden and not SFCore.pause_menu_open
 	if _overlay != null:
 		_overlay.visible = show_hud
 	if _speed_overlay != null:
