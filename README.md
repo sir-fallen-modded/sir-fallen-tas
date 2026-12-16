@@ -68,8 +68,7 @@ test they were copied from Frogorian's level editor fork with `sfmod sync`; that
 ## Status
 
 On the SF API (manifest 2, sf_api 2): input provider, mode and pause button.
-Not yet tested in the game: see [TEST_PLAN_tas.md](TEST_PLAN_tas.md). Version
-stays `1.0.0` until the public release.
+Tested in the game. Version stays `1.0.0` until the public release.
 
 ## Contributing and rules
 
