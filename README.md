@@ -1,4 +1,4 @@
-# TAS
+# Sir Fallen TAS Mod
 
 Tool-assisted speedruns for Sir Fallen: record a run one frame at a time into a
 movie, then play it back.
