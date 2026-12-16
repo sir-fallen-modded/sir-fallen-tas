@@ -1,5 +1,5 @@
 extends RefCounted
-## TAS: what the TAS tells Sir Fallen Core, through the SF API (sf_api 2).
+## TAS: what the TAS tells Sir Fallen Mod API, through the SF API (sf_api 2).
 ## tas_manager.gd makes one of these in its _ready and calls register().
 ##
 ##   input provider (SPEC 3.3)  while the TAS is on it answers the player's
@@ -10,7 +10,7 @@ extends RefCounted
 ##   pause button (SPEC 3.6)    "TAS" in the pause menu opens the movie picker
 ##                              (not shown on public levels, where TAS is off)
 ##
-## Core's action names map to the TAS's own action ids (tas_input_record.gd).
+## Mod API's action names map to the TAS's own action ids (tas_input_record.gd).
 
 const TASInputRecord = preload("res://addons/tas/src/tas_input_record.gd")
 const NAMES := {
@@ -32,9 +32,9 @@ func _init(manager) -> void:
 
 
 func register() -> void:
-	SFCore.register_input_provider("tas", self)
-	SFCore.register_mode("tas", self)
-	SFCore.add_pause_button("tas", "TAS", open_menu, 0, menu_shown)
+	ModAPI.register_input_provider("tas", self)
+	ModAPI.register_mode("tas", self)
+	ModAPI.add_pause_button("tas", "TAS", open_menu, 0, menu_shown)
 
 
 # --- input provider ------------------------------------------------------------

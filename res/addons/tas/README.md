@@ -12,12 +12,12 @@ are replaced:
 
 - `src/tas_manager.gd` is the mod's autoload, `TASManager` (in the repo's
   `manifest.json`).
-- It tells Sir Fallen Core what it does through the SF API
+- It tells Sir Fallen Mod API what it does through the SF API
   (`res://sfmods/tas/sf_api.gd`): while the TAS is on it answers the player's
   input reads (an input provider), runs count as assisted, and it adds the
   **TAS** button to the pause menu. The game-script changes the TAS needs
   (contact-state override, sprite tweens, the moving platforms' reset key) are
-  in Core.
+  in Mod API.
 
 ```
 res://addons/tas/
@@ -46,7 +46,7 @@ res://sfmods/tas/
 | **,** (comma) | Step back one frame |
 | **1–9** | Load save state slot |
 | **Shift+1–9** | Save state slot |
-| **H** | Hide / show the whole modded HUD (TAS panel, Practice's readouts and labels, the FPS counter). Handled by Core; recording forces the HUD on. |
+| **H** | Hide / show the whole modded HUD (TAS panel, Practice's readouts and labels, the FPS counter). Handled by Mod API; recording forces the HUD on. |
 
 
 ## Usage

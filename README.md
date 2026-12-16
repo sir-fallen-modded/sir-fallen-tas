@@ -43,7 +43,7 @@ A run with the TAS on at any point never reaches a leaderboard.
 ## Requirements
 
 - Sir Fallen on Steam, run through the Sir Fallen Mod Manager.
-- Sir Fallen Core 1.0.0 or newer (built into the manager).
+- Sir Fallen Mod API 1.0.0 or newer (built into the manager).
 - Works with Practice, Uncapped FPS and the Level Editor.
 
 ## Build and test
@@ -62,7 +62,7 @@ folder**. It is zipped again on every launch. Modded play has its own save
 
 This repo is the source of the mod: change the files here. (In the friends
 test they were copied from Frogorian's level editor fork with `sfmod sync`; that
-`sync.json` is gone, it is in the git history.) How the TAS talks to Core is in
+`sync.json` is gone, it is in the git history.) How the TAS talks to Mod API is in
 `res/sfmods/tas/sf_api.gd`.
 
 ## Status

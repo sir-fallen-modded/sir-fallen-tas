@@ -4,14 +4,14 @@
 
 Nothing here has run in the game. The agent never starts the game or Godot.
 
-What changed: the TAS registers with Core itself (`sfmods/tas/sf_api.gd`):
+What changed: the TAS registers with Mod API itself (`sfmods/tas/sf_api.gd`):
 input provider (SPEC 3.3), mode (3.5) and its "TAS" pause button (3.6). It
-used to be read by Core directly (`TASManager` stub, then Core's v1 bridge).
+used to be read by Mod API directly (`TASManager` stub, then Mod API's v1 bridge).
 The movie code itself is unchanged. It reserves `ghost_online` /
 `controller_ghost_online` (the O key) through the manifest instead of the
 `tas_keys` flag; it no longer reserves `countdown` (Practice does that).
 
-Use the next-edition manager with the new Core. Movies live in
+Use the next-edition manager with the new Mod API. Movies live in
 `%APPDATA%\SirFallenModdedNext\tas`. To replay an old movie, copy one folder
 from `%APPDATA%\SirFallenModded\tas\` (the friends-test modded save) into it
 by hand first.
@@ -19,7 +19,7 @@ by hand first.
 ### T1. It loads and registers (UNTESTED)
 - [ ] Turn on TAS only. Play. The game reaches a level.
 - [ ] `sf_report.json`: `registrations.tas` has `input_provider`, `mode`,
-      `pause_button`; no SFCore warning about hooks the manifest doesn't list.
+      `pause_button`; no ModAPI warning about hooks the manifest doesn't list.
 - [ ] The pause menu has a "TAS" button after Customization, then "Mods".
       Pressing it closes the pause menu and opens the movie picker.
 - [ ] T opens the same picker.

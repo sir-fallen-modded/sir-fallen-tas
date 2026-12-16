@@ -2,7 +2,7 @@ extends Node
 const TASInputController = preload("res://addons/tas/src/tas_input_controller.gd")
 const TASInputRecord = preload("res://addons/tas/src/tas_input_record.gd")
 const TASSnapshot = preload("res://addons/tas/src/tas_snapshot.gd")
-# Public version: what the TAS tells Sir Fallen Core (input provider, mode,
+# Public version: what the TAS tells Sir Fallen Mod API (input provider, mode,
 # pause button), through the SF API. See sfmods/tas/sf_api.gd.
 const TASSfApi = preload("res://sfmods/tas/sf_api.gd")
 
@@ -88,7 +88,7 @@ var _speed_overlay: Label
 var _fall_overlay: Label
 # CUSTOM BUILD: master hide/show for every modded overlay. Read by PracticeMode
 # for its own labels so one key covers the whole modded HUD.
-# (overlays_hidden moved to SFCore.hud_hidden: Core owns the H key, shared with Practice and the level editor.)
+# (overlays_hidden moved to ModAPI.hud_hidden: Mod API owns the H key, shared with Practice and the level editor.)
 var _fade_tween: Tween = null
 var _picker_root: ColorRect
 var _picker_scroll: ScrollContainer
@@ -101,7 +101,7 @@ var _picker_prev_paused := false
 # CUSTOM BUILD: index awaiting delete confirmation, -1 when nothing is pending.
 var _delete_confirm_index := -1
 var _picker_notice := ""
-var _sf_api = null    # sfmods/tas/sf_api.gd: kept alive, Core calls into it
+var _sf_api = null    # sfmods/tas/sf_api.gd: kept alive, Mod API calls into it
 
 func _ready():
 	process_priority = -100
@@ -188,7 +188,7 @@ func _select_movie(name: String) -> void:
 # --- Physics ---
 
 func _physics_process(delta: float) -> void:
-	# (H is handled by Core now: SFCore.hud_hidden)
+	# (H is handled by Mod API now: ModAPI.hud_hidden)
 	_apply_overlay_visibility()
 	# (the speed readouts are the Practice mod's now)
 	if _awaiting_scene_reset:
@@ -1136,10 +1136,10 @@ func _update_overlay_hotkey() -> void:
 	if mode == TASMode.RECORD:
 		# Recording forces the HUD on and locks the toggle out, so a movie can
 		# never be recorded with the frame counter hidden.
-		SFCore.hud_hidden = false
+		ModAPI.hud_hidden = false
 		return
 	if pressed and not _text_field_focused():
-		SFCore.hud_hidden = not SFCore.hud_hidden
+		ModAPI.hud_hidden = not ModAPI.hud_hidden
 
 func _text_field_focused() -> bool:
 	var vp := get_viewport()
@@ -1150,8 +1150,8 @@ func _text_field_focused() -> bool:
 
 func _update_hotkeys() -> void:
 	# Public version: a full-screen mod screen (the level editor) is open
-	# (SFCore.begin_exclusive): no TAS keys there. Core stopped the TAS first.
-	if not enabled and not _picker_active and not _naming_active and SFCore.exclusive_owner() != "":
+	# (ModAPI.begin_exclusive): no TAS keys there. Mod API stopped the TAS first.
+	if not enabled and not _picker_active and not _naming_active and ModAPI.exclusive_owner() != "":
 		return
 	var shift_down = Input.is_physical_key_pressed(KEY_SHIFT)
 
@@ -1383,10 +1383,10 @@ func _create_overlay() -> void:
 
 	add_child(canvas)
 
-# Hidden with H (SFCore.hud_hidden) and while the pause menu is open, so the
-# label doesn't sit on its buttons (SFCore.pause_menu_open).
+# Hidden with H (ModAPI.hud_hidden) and while the pause menu is open, so the
+# label doesn't sit on its buttons (ModAPI.pause_menu_open).
 func _apply_overlay_visibility() -> void:
-	var show_hud := not SFCore.hud_hidden and not SFCore.pause_menu_open
+	var show_hud := not ModAPI.hud_hidden and not ModAPI.pause_menu_open
 	if _overlay != null:
 		_overlay.visible = show_hud
 	if _speed_overlay != null:
@@ -1984,9 +1984,9 @@ func _scene_level_name(path: String) -> String:
 	if _level_name_cache.has(path):
 		return _level_name_cache[path]
 	var display: = ""
-	# Mod build: the game's scenes are binary in the exported game (Core's ExportCompat).
+	# Mod build: the game's scenes are binary in the exported game (Mod API's ExportCompat).
 	if str(path).begins_with("res://"):
-		display = preload("res://sfmods/core/export_compat.gd").level_name(str(path))
+		display = preload("res://sfmods/modapi/export_compat.gd").level_name(str(path))
 	var fh = FileAccess.open(path, FileAccess.READ) if display == "" and not str(path).begins_with("res://") else null
 	if fh != null:
 		# Bounded by structure, not a guessed line count: level_name is a root
