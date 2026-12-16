@@ -3,8 +3,8 @@
 Tool-assisted speedruns for Sir Fallen: record a run one frame at a time into a
 movie, then play it back.
 
-A mod for the [Sir Fallen Mod Manager](../../sf-mod-manager/README.md).
-Repo: `https://github.com/<org>/tas` (TODO: org name).
+A mod for the [Sir Fallen Mod Manager](https://github.com/sir-fallen-modded/sf-mod-manager/blob/main/README.md).
+Repo: https://github.com/sir-fallen-modded/sir-fallen-tas
 
 ## What it does
 
@@ -58,7 +58,7 @@ From `../../sf-sdk` (see its README for setup):
 To try a change in the game, add this folder in the manager with **Add mod
 folder**. It is zipped again on every launch. Modded play has its own save
 (see "Testing in the game safely" in
-[sf-sdk/CONTRIBUTING.md](../../sf-sdk/CONTRIBUTING.md)).
+[sf-sdk/CONTRIBUTING.md](https://github.com/sir-fallen-modded/sf-sdk/blob/main/CONTRIBUTING.md)).
 
 This repo is the source of the mod: change the files here. (In the friends
 test they were copied from Frogorian's level editor fork with `sfmod sync`; that
@@ -74,7 +74,7 @@ stays `1.0.0` until the public release.
 ## Contributing and rules
 
 [CONTRIBUTING.md](CONTRIBUTING.md). Every listed mod follows the
-[mod rules](../../sf-mod-manager/index/MOD_RULES.md).
+[mod rules](https://github.com/sir-fallen-modded/sf-mod-manager/blob/main/index/MOD_RULES.md).
 
 ## Licence
 
