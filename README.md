@@ -14,7 +14,7 @@ Repo: https://github.com/sir-fallen-modded/sir-fallen-tas
 - Save states in nine slots.
 - With Uncapped FPS on, the TAS still runs at 60 FPS.
 
-Movies are saved in the mods' folder (`%APPDATA%\SirFallenModded`, not your game save), under `user://tas/`.
+Movies are saved in the mods' folder (`%APPDATA%\SirFallenMods`, not your game save), under `user://tas/`.
 
 ## Keys
 
