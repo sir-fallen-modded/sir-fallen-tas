@@ -68,7 +68,7 @@ To continue from where you left off: press **O** to play through the existing ru
 
 ## File structure
 
-Movies live in `user://tas/`, the modded save folder (`%APPDATA%\SirFallenModded\tas\`; `SirFallenModdedNext` in the test edition). Movies from an older copy can be copied in by hand:
+Movies live in `user://tas/`, the mods' folder (`%APPDATA%\SirFallenModded\tas\`; `SirFallenModdedNext` in the test edition). Movies from an older copy can be copied in by hand:
 
 ```
 user://tas/

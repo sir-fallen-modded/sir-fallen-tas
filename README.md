@@ -14,7 +14,7 @@ Repo: `https://github.com/<org>/tas` (TODO: org name).
 - Save states in nine slots.
 - With Uncapped FPS on, the TAS still runs at 60 FPS.
 
-Movies are saved in the modded save folder, under `user://tas/`.
+Movies are saved in the mods' folder (`%APPDATA%\SirFallenModded`, not your game save), under `user://tas/`.
 
 ## Keys
 
@@ -74,7 +74,7 @@ stays `1.0.0` until the public release.
 ## Contributing and rules
 
 [CONTRIBUTING.md](CONTRIBUTING.md). Every listed mod follows the
-[mod rules](../../sf-mods-index/MOD_RULES.md).
+[mod rules](../../sf-mod-manager/index/MOD_RULES.md).
 
 ## Licence
 
